@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"ADLER","url":"https://adler-premium.uz/","image":"https://adler-premium.uz/img/og.jpg","description":"Складская техника. Официальный дилер JIALIFT, EP Equipment и HELIN.","telephone":"+998977591999","address":{"@type":"PostalAddress","streetAddress":"Гулсарой 302","addressLocality":"Ташкент","addressCountry":"UZ"},"sameAs":["https://instagram.com/adleruzbekistan"]}</script>
 <meta name="claude:search" content="Сайт-каталог складской техники: 63 модели из каталога ADLER 2026: гидравлические и электротележки, штабелёры, ричтраки, подъёмные платформы, дизельные и электропогрузчики брендов Adler, EP Equipment, JIALIFT и HELIN; ADLER — официальный дилер JIALIFT, EP Equipment и HELIN. Посетитель фильтрует модели по типу, бренду, грузоподъёмности и высоте подъёма, сравнивает их и собирает запрос коммерческого предложения. Светлая страница с реальными фото товаров на белом фоне, логотипами брендов и сигнально-жёлтыми акцентами.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  уверенный промышленный премиум: мало цветов, точные детали, много воздуха
    IDEA   техническая шильда и паспорт машины: крупные цифры г/п и подъёма, артикул, сигнальная разметка склада
@@ -56,7 +56,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px;padding-inlin
 nav .links{display:flex;gap:22px;font-weight:600;margin-left:auto;flex-wrap:wrap}
 nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 .cartbtn{position:relative;min-height:44px;padding:0 18px}
-.cartbtn b{background:var(--y);color:var(--yi);border-radius:999px;padding:0 8px;font-size:13px}
+.cartbtn b{background:var(--y);color:var(--yi);border-radius:999px;padding:0 8px;font-size:13px;font-weight:800}
 /* hero */
 .hero{background:var(--y);color:var(--yi)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -78,7 +78,8 @@ nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline;t
 .top .btn{background:var(--y);border-color:var(--y);color:var(--yi)}
 .top .btn.ghost{background:transparent;border-color:#14171c;color:#14171c}
 .top .btn.ghost:hover{background:#f3f4f5}
-.top .stats{border-top-color:#14171c}
+.top .stats{border-top-color:#14171c;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;max-width:460px}
+.top .stats span{display:block;margin-top:8px;line-height:1.35}
 .top .stats b{color:#14171c;box-shadow:inset 0 -8px 0 var(--y);justify-self:start;width:max-content}
 .top .stats span{color:#4a545d}
 .top .shot figcaption{color:#4a545d}.top .shot figcaption b{color:#14171c}
@@ -94,10 +95,11 @@ nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline;t
 .det .plate{min-height:260px;align-items:center}.det .ph{height:auto;max-height:420px}
 .hazard{height:14px;background:repeating-linear-gradient(135deg,var(--yi) 0 14px,var(--y) 14px 28px)}
 /* categories */
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
-.cat{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;text-align:left;min-height:150px}
+.cats{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:8px;margin-top:28px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.cat{flex:1 1 0;min-width:94px;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;text-align:center;scroll-snap-align:start}
+.cats .cat .cimg{height:64px}
 .cat svg{width:84px;height:56px;color:var(--ink)}
-.cat b{font-weight:800}.cat small{color:var(--mute);font-size:14px}
+.cat b{font-weight:800;font-size:13px;line-height:1.25;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.cat small{color:var(--mute);font-size:13px;margin-top:auto}
 .cat:hover,.cat[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -5px 0 var(--y)}
 /* catalog */
 .cat-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
@@ -120,12 +122,19 @@ nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline;t
 .cb h3{font:800 17px/1.3 Manrope,sans-serif;letter-spacing:0;cursor:pointer}
 .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
 .specs div{padding:8px 0}.specs div+div{border-left:1px solid var(--line);padding-left:10px}
-.specs b{display:block;font:700 18px Unbounded,sans-serif;white-space:nowrap}
+.specs b{display:block;font:700 16px Unbounded,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .specs span{font-size:13px;color:var(--mute)}
 .sku{font-size:13px;color:var(--mute);margin:0}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0}
+.prow{flex-direction:column;align-items:flex-start;gap:2px}
+.prow .price{font:800 23px/1.15 Manrope,sans-serif;color:var(--ink);letter-spacing:-.01em;box-shadow:inset 0 -9px 0 rgba(245,183,0,.45)}
+.prow .price i,.prow .price small{font-style:normal;font-weight:700;font-size:15px;color:var(--mute)}
+.prow .price i{margin-right:4px}.prow .price small{margin-left:4px}
+.br .cnt{font-size:14px;color:#5b6670}.br .cnt b{display:block;color:#14171c;font-size:15px;margin-bottom:2px}
 .lg img[alt="HELIN"]{max-width:62%}
 .sub{font-size:14px;color:var(--mute);margin:-4px 0 10px}
 .price{font-weight:800;white-space:nowrap}
+.price.prv{white-space:normal;font-weight:500;font-size:15px;line-height:1.5}.price.prv b{font-weight:800;white-space:nowrap;font-size:19px;color:var(--ink)}
 .act{display:flex;gap:8px;align-items:center;margin-top:auto;flex-wrap:wrap}
 .act .btn{min-height:44px;padding:0 16px;flex:1;border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .act .btn.on{background:var(--y);border-color:var(--y);color:var(--yi)}
@@ -141,7 +150,7 @@ nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline;t
 .off::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y)}
 .off.own{background:#eef0f2;color:#14171c}
 .top .dealer,.dealer{max-width:none;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 18px;padding:8px 14px 8px 8px;border-radius:16px;background:#14171c;color:#fff;font-size:14px;line-height:1.3;font-weight:700}
-.dealer b{background:var(--y);color:#14171c;border-radius:999px;padding:3px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.dealer b{background:var(--y);color:#14171c;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .lead{color:var(--mute);margin:16px 0 28px;font-size:17px;max-width:44em}
 .br p{margin:0;color:#4a545d;font-size:15px}
 .br .btn{margin-top:auto;align-self:flex-start;min-height:44px;background:transparent;border-color:#14171c;color:#14171c}
@@ -157,7 +166,7 @@ nav .links a{text-decoration:none}nav .links a:hover{text-decoration:underline;t
 .contact dt{font-weight:700}.contact dd{margin:0}
 form{display:grid;gap:12px}
 label{font-weight:700;font-size:15px;display:grid;gap:6px}
-form input,form textarea{min-height:48px;padding:10px 14px;border:1px solid rgba(0,0,0,.35);border-radius:12px;background:#fff;color:#14171c}
+form input,form textarea,form select{min-height:48px;padding:10px 14px;border:1px solid rgba(0,0,0,.35);border-radius:12px;background:#fff;color:#14171c}
 footer{background:#0b0d10;color:#9aa4ad;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* drawer & dialogs */
@@ -179,7 +188,7 @@ th{font-weight:700;color:var(--mute);white-space:nowrap}
 .qty button{width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:18px}
 .qty span{min-width:24px;text-align:center;font-weight:700}
 .rm{border:0;background:none;color:var(--mute);cursor:pointer;min-height:40px;text-decoration:underline}
-.dform{margin-top:18px}.dform input,.dform textarea{background:var(--card);color:var(--ink);border-color:var(--line)}
+.dform{margin-top:18px}.dform input,.dform textarea,.dform select{background:var(--card);color:var(--ink);border-color:var(--line)}
 pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;font:14px/1.5 Manrope,sans-serif}
 .cmpbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:none;gap:12px;align-items:center;background:#14171c;color:#fff;padding:8px 8px 8px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
 .cmpbar.show{display:flex}
@@ -188,6 +197,14 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;
 @media(max-width:760px){.top .wrap,.hero .wrap,.contact .wrap,.det{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
 @media(max-width:600px){.brands,.steps{grid-template-columns:minmax(0,1fr)}.hero p{font-size:17px}.grid{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kino.css">
+<script>/* видео на весь экран до открытия сайта; если 3D не загрузилось, сайт открывается без него */
+if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){history.scrollRestoration='manual';document.documentElement.classList.add('intro')}
+function kinoFail(){if(!window.gl3d){document.documentElement.classList.remove('intro');const f=document.getElementById('film');if(f)f.hidden=true}}
+setTimeout(kinoFail,20000);addEventListener('unhandledrejection',kinoFail)</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="kino.js" onerror="kinoFail()"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -203,6 +220,17 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;
  </defs>
 </svg>
 
+<section id="film" aria-label="Видео: техника ADLER на складе"><div id="kstage">
+ <canvas id="kgl" aria-hidden="true"></canvas>
+ <div class="ch" data-a="-1" data-b=".13"><h2>Техника для вашего склада</h2><p>Тележки, штабелёры, ричтраки и погрузчики. Подбор, поставка и сервис в Ташкенте.</p></div>
+ <div class="ch" data-a=".19" data-b=".33"><h2>63 модели. Четыре бренда.</h2><p>Adler, JIALIFT, EP Equipment и HELIN: от ручной тележки до погрузчика на 5 тонн.</p></div>
+ <div class="ch" data-a=".4" data-b=".6"><div class="knum"><span id="kh">0,0</span><small>м</small></div><p>Ричтрак JIALIFT поднимает груз до 12,5 метра. Паллета встаёт на самый верхний ярус.</p></div>
+ <div class="ch" data-a=".68" data-b=".81"><h2>Adler TANK15</h2><dl><div><dt>Грузоподъёмность</dt><dd>1,5 т</dd></div><div><dt>Подъём</dt><dd>до 5 м</dd></div><div><dt>Аккумулятор</dt><dd>Li-ion или свинец</dd></div></dl></div>
+ <div class="ch" data-a="1.01" data-b="1.13"><h2>Погрузчики до 5 тонн</h2><dl><div><dt>Двигатель</dt><dd>Дизель или электро</dd></div><div><dt>Подъём</dt><dd>до 4,8 м</dd></div><div><dt>Бренды</dt><dd>HELIN, EP, JIALIFT</dd></div></dl></div>
+ <div class="ch" data-a="1.185" data-b="1.225"><h2>Ваш склад начинается здесь</h2></div>
+ <div id="kbar" aria-hidden="true"><i></i></div><div id="kfade"></div>
+ <button id="kopen" type="button" onclick="document.documentElement.classList.remove('intro')">Открыть сайт</button><button id="kplay" type="button" hidden>Включить видео</button>
+</div></section>
 <nav aria-label="Главное меню"><div class="wrap">
  <a class="logo" href="#top" aria-label="Adler — на главную"><img src="img/logo/adler.png" alt="Adler Premium Quality" width="78" height="40"></a>
  <div class="links"><a href="#catalog">Каталог</a><a href="#brands">Бренды</a><a href="#work">Как мы работаем</a><a href="#contact">Контакты</a></div>
@@ -213,11 +241,11 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;
  <div>
   <p class="dealer"><b>Официальный дилер</b>JIALIFT · EP Equipment · HELIN</p>
   <h1>Тележки, штабелёры и погрузчики для вашего склада</h1>
-  <p>Adler, EP Equipment, JIALIFT и HELIN: от гидравлической тележки до ричтрака с подъёмом 12,5 м и дизельного погрузчика на 5 т. Выберите модели в каталоге, сравните их и получите коммерческое предложение.</p>
+  <p>Adler, EP Equipment, JIALIFT и HELIN: от гидравлической тележки до ричтрака с подъёмом 12,5&nbsp;м и дизельного погрузчика на 5&nbsp;т. Выберите модели в каталоге, сравните их и получите коммерческое предложение.</p>
   <div class="cta"><a class="btn" href="#catalog">Открыть каталог</a><a class="btn ghost" href="#contact">Получить консультацию</a></div>
   <div class="stats" id="stats"></div>
  </div>
- <figure class="shot"><img src="img/c/35.jpg" alt="Электроштабелёр Adler TANK15" width="891" height="814" fetchpriority="high"><figcaption><b>Adler TANK15</b><span>Электроштабелёр 1,5 т · Li-ion · подъём до 4,5 м</span></figcaption></figure>
+ <figure class="shot"><img src="img/c/35.jpg" alt="Электроштабелёр Adler TANK15" width="891" height="814" fetchpriority="high"><figcaption><b>Adler TANK15</b><span>Электроштабелёр 1,5&nbsp;т · Li-ion · подъём до 4,5&nbsp;м</span></figcaption></figure>
 </div></header>
 <div class="hazard" aria-hidden="true"></div>
 
@@ -265,18 +293,18 @@ pre{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;
  </form>
 </div></section>
 
-<footer class="band"><div class="wrap"><span>© 2026 ADLER. Официальный дилер JIALIFT, EP Equipment и HELIN.</span><span>Цены и наличие уточняйте у менеджера.</span></div></footer>
+<footer class="band"><div class="wrap"><span>© 2026 Adler. Официальный дилер JIALIFT, EP Equipment и HELIN.</span><span>Цены и наличие уточняйте у менеджера.</span></div></footer>
 
 <div class="cmpbar" id="cmpbar"><span id="cmpN"></span><button class="btn y" id="openCmp" type="button">Сравнить</button><button class="x" id="clrCmp" type="button" aria-label="Очистить сравнение" style="background:#2b3138;border-color:#2b3138;color:#fff">×</button></div>
 
 <dialog id="dlg"><div class="dh"><h3 id="dT"></h3><button class="x" type="button" data-close aria-label="Закрыть">×</button></div><div class="db" id="dB"></div></dialog>
 
-<script>
+<script src="config.js"></script><script>
 {
-const SHOW_PRICES=false; /* true — показать цены из прайса на сайте */
-const LEAD_URL=''; /* адрес посредника Cloudflare Worker, например 'https://adler-leads.ВАШ-АККАУНТ.workers.dev' */
+const SHOW_PRICES=true; /* false — скрыть цены, на сайте будет «Цена по запросу» */
+const LEAD_URL=window.ADLER_API?window.ADLER_API+'/lead':''; /* адрес сервера задаётся в config.js */
 const $=s=>document.querySelector(s);
-$('#pnote').textContent=SHOW_PRICES?'Цены в USD без НДС, актуальны на 09.12.2026':'Цены и наличие — в коммерческом предложении';
+$('#pnote').textContent=SHOW_PRICES?'Цены в сумах с НДС по каталогу Adler 2026. Наличие и актуальность цены уточняйте у менеджера.':'Цены и наличие — в коммерческом предложении';
 const CATS={jack:'Гидравлические тележки',scale:'Тележки с весами',ejack:'Электротележки',mstack:'Ручные штабелёры',sstack:'Полуэлектрические штабелёры',estack:'Электроштабелёры',reach:'Ричтраки',lift:'Подъёмные платформы',dfork:'Дизельные погрузчики',efork:'Электропогрузчики'};
 const BR={ADLER:'Собственная линейка Adler: гидравлические и электротележки, штабелёры серий TANK и CDD, ножничные и мачтовые подъёмники.',EP:'EP Equipment: электроштабелёры и литиевые погрузчики 80 В с мачтами Duplex и Triplex.',JIALIFT:'JIALIFT: тележки с весами, высотные штабелёры, ричтраки до 12,5 м и электропогрузчики с контроллером Curtis.',HELIN:'HELIN: дизельные погрузчики 3–5 т с навесным оборудованием и электропогрузчики 1–3 т.'};
 /* данные из «ADLER КАТАЛОГ» 2026: [код, название, подпись, категория, бренд, г/п кг, подъём мм, подъём текстом, питание, литий, характеристики «Параметр: значение|…»] */
@@ -296,7 +324,7 @@ const raw=[
 ['','Тележка с весами 3 т','Опционально — встроенный принтер','scale','ADLER',3000,0,'','',0,'Длина вил: 1 200 мм|Ширина по вилам: 550 мм|Весы: встроенные|Опция: встроенный принтер'],
 ['DF3000','Тележка с весами 3 т','Автономная работа без АКБ','scale','JIALIFT',3000,0,'','',0,'Привод: ручной гидравлический|Весы: встроенные'],
 ['SL15L3','Электротележка 1,5 т','Компактная, литий-ионная','ejack','JIALIFT',1500,0,'','Li-ion 24 В / 30 А·ч',1,'Аккумулятор: Li-ion 24 В / 30 А·ч|Опорные ролики: опционально'],
-['SL20L3','Электротележка 2 т','Литий-ионная','ejack','JIALIFT',2000,0,'','Li-ion 48 В / 20 А·ч',1,'Аккумулятор: Li-ion 48 В / 20 А·ч|С опорными роликами: Li-ion 24 В / 30 А·ч'],
+['SL20L3','Электротележка 2 т','Литий-ионная','ejack','JIALIFT',2000,200,'','Li-ion 48 В / 20 А·ч',1,'Высота подъёма: 200 мм|Длина вил: 1 150 мм|Ширина по вилам: 550 мм|Аккумулятор: Li-ion 48 В / 20 А·ч|С опорными роликами: Li-ion 24 В / 30 А·ч|Зарядное устройство: внешнее, 48 В / 5 А|Тормоз: электромагнитный'],
 ['','Электротележка 2 т','Напряжение 48 В','ejack','ADLER',2000,0,'','Li-ion 48 В · 20 / 32 А·ч',1,'Аккумулятор: Li-ion 48 В · 20 / 32 А·ч|Длина вил: 1 200 мм|Колёса: полиуретан'],
 ['','Электротележка 3 т','Две комплектации АКБ','ejack','ADLER',3000,0,'','Li-ion 48 В, 2 варианта ёмкости',1,'Аккумулятор: Li-ion 48 В, 2 варианта ёмкости|Длина вил: 1 200 мм'],
 ['CBD20J-RM','Электротележка 2 т','С платформой для оператора','ejack','JIALIFT',2000,0,'','Li-ion 48 В / 45 А·ч',1,'Аккумулятор: Li-ion 48 В / 45 А·ч|Управление: с платформы оператора|Масса: 440 кг'],
@@ -345,9 +373,77 @@ const raw=[
 ['','Электропогрузчик 1,5 т','Литий-ионный, 24 В','efork','JIALIFT',1500,4500,'','Li-ion 24 В / 350 А·ч',1,'Высота подъёма: 4 500 мм|Аккумулятор: Li-ion 24 В / 350 А·ч|Контроллер: Curtis (США)|Боковой сдвиг вил: есть'],
 ['','Электропогрузчик 2 т','Литий-ионный, 48 В','efork','JIALIFT',2000,4500,'','Li-ion 48 В / 350 А·ч',1,'Высота подъёма: 4 500 мм|Аккумулятор: Li-ion 48 В / 350 А·ч|Контроллер: Curtis (США)|Боковой сдвиг вил: есть|Масса: 2 390 кг']
 ];
+/* цены из «Adler Каталог 2026 Premium», сумы с НДС; порядок тот же, что в raw. Число — одна цена, [[вариант, цена], …] — несколько исполнений */
+const PRICES=[
+[['Полиуретан + нейлон',1815000],['Резина',2085000]],
+[['Полиуретан + нейлон',1950000],['Резина',2285000]],
+1880000,
+[['Вилы 1,5 м',2700000],['Вилы 1,8 м',3000000],['Вилы 2 м',3150000]],
+6050000,
+[['Вилы 1,4 м',8070000],['Вилы 1,8 м',8670000]],
+[['Полиуретан + нейлон',4050000],['Резина',4400000]],
+7400000,
+2364000,
+1500000,
+3300000,
+18572000,
+8750000,
+6754000,
+[['Без опорных роликов',10130000],['С опорными роликами',10975000]],
+[['Без опорных роликов',12663000],['С опорными роликами',13507000]],
+[['АКБ 20 А·ч',8070000],['АКБ 32 А·ч',8750000]],
+[['Вариант 1',8750000],['Вариант 2',9450000]],
+30391000,
+17397000,
+31000000,
+[['Подъём 1,6 м',8100000],['Подъём 2 м',8750000],['Подъём 3 м',10050000]],
+11400000,
+[['Подъём 1,6 м',18150000],['Подъём 3 м',19500000],['Подъём 3,5 м',20500000]],
+[['Подъём 1,6 м',18150000],['Подъём 3 м',19500000],['Подъём 3,5 м',20500000]],
+[['Подъём 3 м',25000000],['Подъём 3,6 м',27000000]],
+[['Подъём 3,6 м',28500000],['Подъём 3,9 м',29500000]],
+49000000,
+58000000,
+[['Зарядка 7 ч',67000000],['Зарядка 3,5 ч',69000000]],
+[['Свинец',38425000],['Литий',38425000]],
+66563000,
+[['Подъём 4,5 м',83053000],['Подъём 5,5 м',86079000]],
+[['Подъём 1,6 м',31000000],['Подъём 3 м',33000000],['3,5 м, свинец',33600000],['3,5 м, литий',35600000],['4,5 м, свинец',41650000],['4,5 м, литий',44300000]],
+[['Подъём 2 м',18150000],['3 м, свинец',32900000],['3 м, литий',34300000],['3,5 м, свинец',34400000],['3,5 м, литий',35800000],['4,5 м, свинец',43900000],['4,5 м, литий',45700000]],
+[['Подъём 2 м',18150000],['Подъём 3,5 м',37800000],['Подъём 4,5 м',47800000]],
+52700000,
+[['3,5 м, свинец',37400000],['3,5 м, литий',39100000],['3,5 м, литий, подъём опорных вил',41200000]],
+[['4,5 м, вариант 1',35800000],['4,5 м, вариант 2',48500000],['Подъём 5,5 м',54400000],['Подъём 6 м',55750000]],
+51700000,
+408458000,
+143717000,
+147900000,
+15300000,
+[['Высота 8 м',78000000],['Высота 12 м',87400000]],
+30000000,
+[['Высота 4 м',26900000],['Высота 6 м',28400000],['Высота 8 м',30900000]],
+125000000,
+130700000,
+[['Двигатель 490',148500000],['Двигатель 495',154500000]],
+[['Двигатель 490',160000000],['Двигатель 495',166500000]],
+195700000,
+204000000,
+275000000,
+60700000,
+74000000,
+[['Свинец',78000000],['Литий',86100000]],
+91400000,
+120200000,
+185000000,
+[['Дуплекс 3 м',189000000],['Дуплекс со свободным подъёмом',192000000],['Триплекс 4,5 м',205000000],['Триплекс 4,8 м',208000000]],
+128589000,
+189101000
+];
 const CATIMG={all:'c/48',jack:'c/01',scale:'c/13',ejack:'c/17',mstack:'c/22',sstack:'c/24',estack:'c/35',reach:'c/41',lift:'c/43',dfork:'c/50',efork:'c/57'};
 const LOGO={ADLER:['adler.png','Adler'],EP:['ep.png','EP Equipment'],JIALIFT:['jialift.jpg','JIALIFT'],HELIN:['helin.jpg','HELIN']};
-const P=raw.map((r,i)=>{const num=String(i+1).padStart(2,'0');const sp=r[10].split('|').map(x=>{const k=x.indexOf(': ');return [x.slice(0,k),x.slice(k+2)]});return {id:'A'+num,num,code:r[0],n:r[1],sub:r[2],c:r[3],b:r[4],cap:r[5],lift:r[6],lt:r[7],bat:r[8],li:r[9],sp,d:sp.map(([a,b])=>a+': '+b),pr:0,o:i,img:'c/'+num}});
+const nb=s=>String(s).replace(/(\d) (т|кг|м|мм|л|В)(?![а-яё])/g,'$1 $2'); /* число и единица не разрываются */
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c;
+const P=raw.map((r,i)=>{const num=String(i+1).padStart(2,'0');const sp=r[10].split('|').map(x=>{const k=x.indexOf(': ');return [x.slice(0,k),x.slice(k+2)]});const o={id:'A'+num,num,code:r[0],n:nb(r[1]),sub:nb(r[2]),c:r[3],b:r[4],cap:r[5],lift:r[6],lt:r[7],bat:r[8],li:r[9],sp,d:sp.map(([a,b])=>a+': '+b),o:i,img:'c/'+num};const pv=PRICES[i]==null?[]:typeof PRICES[i]==='number'?[['',PRICES[i]]]:PRICES[i];return Object.assign(o,{pv,pr:pv.length?Math.min(...pv.map(v=>v[1])):0})});
 const pic=p=>p.img?`<img class="ph" src="img/${p.img}.jpg" alt="${esc(p.n)}" loading="lazy" width="720" height="480">`:ico(p.c);
 const pcls=p=>p.img?' w':'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -358,11 +454,15 @@ const lift=p=>p.lt||fLift(p.lift);
 const cl=p=>p.lt?(p.lt.length>8?'до '+fLift(p.lift):p.lt):fLift(p.lift);
 const pw=p=>p.c==='dfork'?['ДВС','дизель']:p.li?['Li','литий']:p.bat?['АКБ','электро']:['—','ручная'];
 const sku=p=>'№ '+p.num+(p.code?' · '+esc(p.code):'');
-const fPr=p=>!SHOW_PRICES||!p?'Цена по запросу':'$'+p.toLocaleString('ru-RU');
+const sum=v=>v.toLocaleString('ru-RU')+' сум';
+const fPr=p=>!SHOW_PRICES||!p.pr?'Цена по запросу':(p.pv.length>1&&p.pv.some(v=>v[1]!==p.pr)?'от ':'')+sum(p.pr);
+const fPrCard=p=>{const t=fPr(p);if(!SHOW_PRICES||!p.pr)return t;return (t.startsWith('от ')?'<i>от</i>':'')+p.pr.toLocaleString('ru-RU')+'<small>сум</small>'};
+const fPrAll=p=>!SHOW_PRICES||!p.pr?'Цена по запросу':p.pv.length>1?p.pv.map(([a,v])=>`${esc(a)}: <b>${sum(v)}</b>`).join('<br>'):`<b>${sum(p.pr)}</b>`;
 const ico=(c,cls='')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${c}"/></svg>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('adl-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('adl-'+k,JSON.stringify(v))}catch(e){}}};
 const S=Object.assign({cat:'all',brand:'all',cap:0,lift:0,li:false,q:'',sort:'def'},store.get('f',{}));
-if(!BR[S.brand])S.brand='all';if(S.cat!=='all'&&!CATS[S.cat])S.cat='all';if(S.sort==='pa'||S.sort==='pd')S.sort='def';
+if(!BR[S.brand])S.brand='all';if(S.cat!=='all'&&!CATS[S.cat])S.cat='all';if(!SHOW_PRICES&&(S.sort==='pa'||S.sort==='pd'))S.sort='def';
+if(SHOW_PRICES)$('#sort').insertAdjacentHTML('beforeend','<option value="pa">Цена: дешевле</option><option value="pd">Цена: дороже</option>');
 let req=store.get('req',{});let cmp=[];
 for(const k of Object.keys(req))if(!P.some(p=>p.id===k))delete req[k];
 
@@ -370,13 +470,13 @@ for(const k of Object.keys(req))if(!P.some(p=>p.id===k))delete req[k];
 const maxLift=Math.max(...P.map(p=>p.lift)),maxCap=Math.max(...P.map(p=>p.cap));
 $('#stats').innerHTML=[[P.length,(n=>n%10===1&&n%100!==11?'модель':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'модели':'моделей')(P.length)+' в каталоге'],[new Set(P.map(p=>p.b)).size,'бренда'],[fLift(maxLift),'макс. высота подъёма'],[fCap(maxCap),'макс. грузоподъёмность']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 
-$('#fBrand').innerHTML='<option value="all">Все бренды</option>'+Object.keys(BR).map(b=>`<option>${b}</option>`).join('');
-function cats(){$('#cats').innerHTML=[['all','Вся техника']].concat(Object.entries(CATS)).map(([k,v])=>{const n=k==='all'?P.length:P.filter(p=>p.c===k).length;return `<button class="cat" type="button" data-cat="${k}" aria-pressed="${S.cat===k}"><img class="cimg" src="img/${CATIMG[k]}.jpg" alt="" loading="lazy"><b>${v}</b><small>${n} ${n%10===1&&n%100!==11?'модель':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'модели':'моделей')}</small></button>`}).join('')}
-$('#brandList').innerHTML=Object.entries(BR).map(([b,s])=>{const ps=P.filter(p=>p.b===b);const L=LOGO[b];return `<div class="br"><div class="lg"><img src="img/logo/${L[0]}" alt="${L[1]}" loading="lazy">${L[2]?`<small>${L[2]}</small>`:''}</div>${b==='ADLER'?'<span class="off own">Собственный бренд</span>':'<span class="off">Официальный дилер</span>'}<p>${s}</p><p>${ps.length} моделей · ${[...new Set(ps.map(p=>CATS[p.c].toLowerCase()))].join(', ')}</p><button class="btn" type="button" data-brand="${b}">Смотреть ${b}</button></div>`}).join('');
+$('#fBrand').innerHTML='<option value="all">Все бренды</option>'+Object.keys(BR).map(b=>`<option value="${b}">${LOGO[b][1]}</option>`).join('');
+function cats(){$('#cats').innerHTML=[['all','Вся техника']].concat(Object.entries(CATS)).map(([k,v])=>{const n=k==='all'?P.length:P.filter(p=>p.c===k).length;return `<button class="cat" type="button" data-cat="${k}" aria-pressed="${S.cat===k}"><img class="cimg" src="img/${CATIMG[k]}.jpg" alt="" loading="lazy"><b>${v.replace(/^(Полу|Электро)(?=[а-яё]{5})/,'$1­').replace(/(Электро|Гидравли)(?=[а-яё]{4})/g,'$1­')}</b><small>${n} ${n%10===1&&n%100!==11?'модель':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'модели':'моделей')}</small></button>`}).join('')}
+$('#brandList').innerHTML=Object.entries(BR).map(([b,s])=>{const ps=P.filter(p=>p.b===b);const L=LOGO[b];return `<div class="br"><div class="lg"><img src="img/logo/${L[0]}" alt="${L[1]}" loading="lazy">${L[2]?`<small>${L[2]}</small>`:''}</div>${b==='ADLER'?'<span class="off own">Собственный бренд</span>':'<span class="off">Официальный дилер</span>'}<p>${s}</p><p class="cnt"><b>${ps.length} ${plural(ps.length,'модель','модели','моделей')}</b>${[...new Set(ps.map(p=>CATS[p.c].toLowerCase()))].join(', ')}</p><button class="btn" type="button" data-brand="${b}">Смотреть ${L[1]}</button></div>`}).join('');
 
 function list(){
  const q=S.q.trim().toLowerCase();
- let r=P.filter(p=>(S.cat==='all'||p.c===S.cat)&&(S.brand==='all'||p.b===S.brand)&&p.cap>=S.cap&&p.lift>=S.lift&&(!S.li||p.li)&&(!q||(p.n+' '+p.id+' '+p.b+' '+p.bat+' '+p.d.join(' ')+' '+CATS[p.c]).toLowerCase().includes(q)));
+ let r=P.filter(p=>(S.cat==='all'||p.c===S.cat)&&(S.brand==='all'||p.b===S.brand)&&p.cap>=S.cap&&p.lift>=S.lift&&(!S.li||p.li)&&(!q||(p.n+' '+p.code+' '+p.sub+(p.li?' литий литиевый ':' ')+p.id+' '+p.b+' '+p.bat+' '+p.d.join(' ')+' '+CATS[p.c]).replace(/ /g,' ').toLowerCase().includes(q)));
  const pr=p=>p.pr||1e9;
  const so={def:(a,b)=>a.o-b.o,cap:(a,b)=>b.cap-a.cap||a.o-b.o,lift:(a,b)=>b.lift-a.lift||a.o-b.o,pa:(a,b)=>pr(a)-pr(b),pd:(a,b)=>(b.pr||0)-(a.pr||0)}[S.sort]||((a,b)=>a.o-b.o);
  return r.sort(so);
@@ -385,7 +485,7 @@ function card(p){const on=!!req[p.id];return `<article class="card">
  <button class="plate${pcls(p)}" type="button" data-open="${esc(p.id)}" aria-label="Подробнее: ${esc(p.n)}"><span class="brand">${p.b}</span>${p.li?'<span class="li">Li-ion</span>':''}${pic(p)}</button>
  <div class="cb"><h3 data-open="${esc(p.id)}">${esc(p.n)}</h3><p class="sub">${esc(p.sub)}</p>
  <div class="specs"><div><b>${fCap(p.cap)}</b><span>г/п</span></div><div><b>${cl(p)}</b><span>подъём</span></div><div><b>${pw(p)[0]}</b><span>${pw(p)[1]}</span></div></div>
- <p class="sku">${sku(p)} · <span class="price">${fPr(p.pr)}</span></p>
+ <p class="prow"><span class="price">${fPrCard(p)}</span><span class="sku">${sku(p)}</span></p>
  <div class="act"><button class="btn${on?' on':''}" type="button" data-add="${esc(p.id)}">${on?'✓ В запросе':'В запрос КП'}</button><label class="chk"><input type="checkbox" data-cmp="${esc(p.id)}" ${cmp.includes(p.id)?'checked':''}> Сравнить</label></div></div></article>`}
 function render(){
  store.set('f',S);cats();
@@ -401,17 +501,17 @@ function openDlg(title,html){$('#dT').textContent=title;$('#dB').innerHTML=html;
 function detail(id){const p=P.find(x=>x.id===id);if(!p)return;const on=!!req[p.id];
  openDlg(p.n,`<div class="det"><div class="plate${pcls(p)}"><span class="brand">${p.b}</span>${pic(p)}</div><div>
  <p class="sub" style="margin-top:0">${esc(p.sub)}</p>
- <table><tr><th>Бренд</th><td>${LOGO[p.b][1]}${p.b==='ADLER'?'':' · официальный дилер'}</td></tr><tr><th>Тип</th><td>${CATS[p.c]}</td></tr><tr><th>Модель</th><td>${sku(p)}</td></tr><tr><th>Грузоподъёмность</th><td>${fCap(p.cap)}</td></tr>${p.sp.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}<tr><th>Цена</th><td class="price">${fPr(p.pr)}</td></tr></table>
+ <table><tr><th>Бренд</th><td>${LOGO[p.b][1]}${p.b==='ADLER'?'':' · официальный дилер'}</td></tr><tr><th>Тип</th><td>${CATS[p.c]}</td></tr><tr><th>Модель</th><td>${sku(p)}</td></tr><tr><th>Грузоподъёмность</th><td>${fCap(p.cap)}</td></tr>${p.sp.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}<tr><th>Цена</th><td class="price prv">${fPrAll(p)}</td></tr></table>
  <div class="act" style="margin-top:18px"><button class="btn${on?' on':''}" type="button" data-add="${esc(p.id)}" data-re="${esc(p.id)}">${on?'✓ В запросе':'Добавить в запрос КП'}</button></div></div></div>`)}
 function compare(){const ps=cmp.map(id=>P.find(p=>p.id===id));
- const rows=[['Бренд',p=>p.b],['Тип',p=>CATS[p.c]],['Исполнение',p=>esc(p.sub)],['Г/п',p=>fCap(p.cap)],['Подъём',p=>lift(p)],['Питание',p=>esc(p.bat||'ручная')],['Цена',p=>fPr(p.pr)],['Характеристики',p=>p.d.map(esc).join('<br>')]];
+ const rows=[['Бренд',p=>p.b],['Тип',p=>CATS[p.c]],['Исполнение',p=>esc(p.sub)],['Г/п',p=>fCap(p.cap)],['Подъём',p=>lift(p)],['Питание',p=>esc(p.bat||'ручная')],['Цена',p=>fPrAll(p)],['Характеристики',p=>p.d.map(esc).join('<br>')]];
  const best=(f)=>Math.max(...ps.map(f));
  openDlg('Сравнение моделей',`<div class="scroll"><table><thead><tr><th></th>${ps.map(p=>`<th style="color:var(--ink)">${esc(p.n)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,f])=>`<tr><th>${l}</th>${ps.map(p=>{const hi=(l==='Г/п'&&p.cap===best(x=>x.cap)&&ps.length>1)||(l==='Подъём'&&p.lift&&p.lift===best(x=>x.lift)&&ps.length>1);return `<td${hi?' style="background:color-mix(in srgb,var(--y) 35%,transparent);font-weight:800"':''}>${f(p)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Выделены лучшие значения грузоподъёмности и высоты подъёма.</p>`)}
 function reqView(){const ids=Object.keys(req);
  if(!ids.length){openDlg('Запрос КП','<p>Пока пусто. Нажмите «В запрос КП» на карточке модели, и она появится здесь.</p><button class="btn" type="button" data-close>Перейти в каталог</button>');return}
  openDlg('Запрос КП',ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="rq"><div><b>${esc(p.n)}</b><div class="sku">${esc(p.sub)} · ${sku(p)}</div></div><div class="qty"><button type="button" data-q="${esc(id)}" data-d="-1" aria-label="Меньше">−</button><span>${req[id]}</span><button type="button" data-q="${esc(id)}" data-d="1" aria-label="Больше">+</button></div><button class="rm" type="button" data-rm="${esc(id)}">Убрать</button></div>`}).join('')+
- `<form class="dform" id="rForm"><label>Имя и компания<input id="rName" required autocomplete="organization"></label><label>Телефон<input id="rPhone" required type="tel" autocomplete="tel"></label><label>Комментарий<textarea id="rMsg" rows="2" placeholder="Город доставки, сроки, условия работы"></textarea></label><button class="btn y" type="submit">Сформировать заявку</button></form><div id="rOut"></div>`)}
-function reqText(){return 'Заявка на КП\n'+Object.keys(req).map((id,i)=>{const p=P.find(x=>x.id===id);return `${i+1}. ${p.b} ${p.n}, ${p.sub} (№ ${p.num}${p.code?', '+p.code:''}) — ${req[id]} шт.`}).join('\n')+`\n\nКонтакт: ${$('#rName').value}, ${$('#rPhone').value}`+($('#rMsg').value?`\nКомментарий: ${$('#rMsg').value}`:'')}
+ `<form class="dform" id="rForm"><label>Кто покупает<select id="rType"><option value="company">Компания: счёт с НДС</option><option value="person">Частное лицо: Payme или Click</option></select></label><label id="rInnL">ИНН компании<input id="rInn" inputmode="numeric" pattern="[0-9]{9}" title="9 цифр" required></label><label>Имя и компания<input id="rName" required autocomplete="organization"></label><label>Телефон<input id="rPhone" required type="tel" autocomplete="tel"></label><label>Комментарий<textarea id="rMsg" rows="2" placeholder="Город доставки, сроки, условия работы"></textarea></label><button class="btn y" type="submit">Сформировать заявку</button></form><p class="note">Менеджер подтвердит цену и наличие, затем пришлёт счёт или ссылку на оплату.</p><div id="rOut"></div>`)}
+function reqText(){return 'Заявка на КП\n'+Object.keys(req).map((id,i)=>{const p=P.find(x=>x.id===id);return `${i+1}. ${p.b} ${p.n}, ${p.sub} (№ ${p.num}${p.code?', '+p.code:''}) — ${req[id]} шт.`}).join('\n')+`\n\nКонтакт: ${$('#rName').value}, ${$('#rPhone').value}\nОплата: ${$('#rType').value==='company'?'счёт для юрлица, ИНН '+$('#rInn').value:'частное лицо, Payme или Click'}`+($('#rMsg').value?`\nКомментарий: ${$('#rMsg').value}`:'')}
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-cat],[data-brand],[data-open],[data-add],[data-close],[data-q],[data-rm],[data-reset],#reset,#openReq,#openCmp,#clrCmp,#copyReq');if(!el)return;
  if(el.dataset.cat){S.cat=el.dataset.cat;render()}
@@ -427,9 +527,9 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-cat],[dat
  else if(el.id==='clrCmp'){cmp=[];render()}
  else if(el.id==='copyReq'){navigator.clipboard?.writeText($('#rTxt').textContent).then(()=>{el.textContent='Скопировано'}).catch(()=>{el.textContent='Выделите текст и скопируйте'})}
 });
-document.addEventListener('change',e=>{const c=e.target.dataset?.cmp;if(!c)return;
+document.addEventListener('change',e=>{if(e.target.id==='rType'){const c=e.target.value==='company';$('#rInnL').style.display=c?'':'none';$('#rInn').disabled=!c;return}const c=e.target.dataset?.cmp;if(!c)return;
  if(e.target.checked){if(cmp.length>=4){e.target.checked=false;return}cmp.push(c)}else cmp=cmp.filter(x=>x!==c);render()});
-/* отправка заявок в Telegram через посредника (см. deploy/telegram-worker.js); пусто — заявки не отправляются */
+/* отправка заявок в Telegram через посредника (см. deploy/worker.js); пусто — заявки не отправляются */
 async function sendLead(text){if(!LEAD_URL)return false;try{const r=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,page:location.href})});return r.ok}catch(e){return false}}
 const manual='Позвоните нам: <a href="tel:+998977591999">+998 97 759-19-99</a> или напишите в Instagram <a href="https://instagram.com/adleruzbekistan" target="_blank" rel="noopener">@adleruzbekistan</a>.';
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,btn=f.querySelector('[type=submit]');

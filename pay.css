@@ -1,0 +1,37 @@
+/* общий стиль страниц оплаты и менеджера */
+:root{--ink:#14171c;--mute:#5b6670;--line:#dfe2e5;--soft:#f3f4f5;--y:#f5b700}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+h1,h2{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(22px,4vw,32px)}h2{font-size:19px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{background:var(--y)}
+.bar div{max-width:1000px;margin:auto;min-height:68px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar img{height:40px;width:auto;display:block}
+.bar a{font-weight:700;text-decoration:none}
+main{max-width:1000px;margin:24px auto;padding:0 16px;display:grid;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#000}.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink)}.btn.ghost:hover{background:var(--soft)}
+.btn.small{min-height:44px;padding:0 16px;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mute);font-size:14px;margin:0}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#eef0f2}
+.tag.paid{background:#d8f3df;color:#11572a}.tag.locked{background:#fdebb3}.tag.cancelled,.tag.refunded{background:#fbdcdc;color:#7d1414}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-size:13px}
+.r{text-align:right;white-space:nowrap}
+.total{font:700 clamp(22px,4vw,30px) Unbounded,sans-serif;margin:16px 0 4px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select{font:inherit;font-size:16px;min-height:48px;width:100%;padding:8px 12px;border:1px solid #aab1b8;border-radius:12px;background:#fff;color:var(--ink)}
+.err{color:#a31515;font-weight:700;margin:0}
+@media print{
+ body{background:#fff;font-size:12px}.bar,.noprint{display:none!important}
+ main{margin:0;padding:0;max-width:none}.box{border:0;padding:0;border-radius:0}
+ table{font-size:12px}.total{font-size:18px}
+}

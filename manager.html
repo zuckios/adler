@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Заказы — ADLER</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pay.css">
+<style>
+form{display:grid;gap:16px;margin-top:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.item{display:grid;grid-template-columns:2fr 80px 1fr 1fr 1fr 44px;gap:8px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}
+.item button{min-height:48px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;font-size:20px}
+.made{background:#fff6d8;border-radius:12px;padding:16px;overflow-wrap:anywhere}
+@media(max-width:760px){.item{grid-template-columns:1fr 1fr}.item label:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="bar"><div><a href="./"><img src="img/logo/adler.png" alt="Adler Premium Quality"></a><button class="btn small" id="out" type="button" hidden>Выйти</button></div></header>
+<main>
+<section class="box" id="login"><h1>Вход для менеджера</h1><form id="fLogin"><label>Пароль<input id="key" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">Войти</button><p class="err" id="eLogin" role="alert"></p></form></section>
+<section class="box" id="create" hidden><h1>Новый заказ</h1>
+ <form id="fOrder">
+  <div class="two"><label>Покупатель<select id="type"><option value="company">Юрлицо: счёт с НДС</option><option value="person">Физлицо: Payme / Click</option></select></label>
+  <label><span id="lBuyer">Название компании</span><input id="buyer" required maxlength="200"></label>
+  <label id="lInn">ИНН<input id="inn" inputmode="numeric" pattern="[0-9]{9}" title="9 цифр" required></label>
+  <label>Телефон<input id="phone" type="tel" maxlength="40"></label></div>
+  <div id="items" style="display:grid;gap:14px"></div>
+  <p class="note">ИКПУ и код упаковки нужны, чтобы Payme сформировала фискальный чек. Уточните их у бухгалтера.</p>
+  <div class="row"><button class="btn ghost small" type="button" id="add">+ Товар</button><b id="sum"></b></div>
+  <p class="err" id="eOrder" role="alert"></p>
+  <button class="btn" type="submit">Создать и получить ссылку</button>
+ </form>
+ <div id="made" class="made" hidden></div>
+</section>
+<section class="box" id="list" hidden><div class="row"><h2>Последние заказы</h2><button class="btn ghost small" type="button" id="refresh">Обновить</button></div><p class="err" id="eList" role="alert"></p><div class="scroll"><table><thead><tr><th>№</th><th>Покупатель</th><th class="r">Сумма, сум</th><th>Статус</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=t=>(t/100).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const ST={new:'Ожидает оплаты',locked:'Платёж идёт',paid:'Оплачен',cancelled:'Отменён',refunded:'Возврат'};
+const PR={payme:'Payme',click:'Click',bank:'банк'};
+let key='';
+try{key=sessionStorage.getItem('adl-key')||''}catch(e){}
+
+async function api(path,body){
+ if(!window.ADLER_API)throw new Error('Сервер не подключён: впишите его адрес в config.js');
+ let r;
+ try{r=await fetch(window.ADLER_API+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+key,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})}
+ catch(e){throw new Error('Нет связи с сервером')}
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(d.error||'Ошибка сервера'),{status:r.status});
+ return d;
+}
+function show(on){$('#login').hidden=on;$('#create').hidden=$('#list').hidden=$('#out').hidden=!on}
+function logout(){key='';try{sessionStorage.removeItem('adl-key')}catch(e){}$('#rows').innerHTML='';$('#made').hidden=true;show(false)}
+async function orders(){
+ const {orders}=await api('/admin/orders');
+ $('#rows').innerHTML=orders.map(o=>`<tr><td>${o.id}</td><td>${esc(o.buyer)}<br><span class="note">${esc(o.phone)} · ${o.items.map(i=>esc(i.title)+' × '+i.qty).join(', ')}</span></td><td class="r">${money(o.total)}</td><td><span class="tag ${esc(o.status)}">${ST[o.status]}</span>${o.provider?`<br><span class="note">${PR[o.provider]}</span>`:''}</td><td><div class="row"><button class="btn ghost small" data-copy="${esc(o.url)}">Ссылка</button>${o.status==='new'?`<button class="btn ghost small" data-act="paid" data-id="${o.id}">Деньги пришли в банк</button><button class="btn ghost small" data-act="cancel" data-id="${o.id}">Отменить</button>`:''}${o.status==='paid'&&o.provider!=='payme'?`<button class="btn ghost small" data-act="refund" data-id="${o.id}">Отметить возврат</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="5">Заказов пока нет.</td></tr>';
+}
+async function refresh(){$('#eList').textContent='';try{await orders()}catch(e){if(e.status===401)logout();$('#eList').textContent=$('#eLogin').textContent=e.message}}
+function addItem(){const d=document.createElement('div');d.className='item';d.innerHTML='<label>Товар<input data-f="title" required maxlength="300" placeholder="Электротележка JIALIFT SL20L3, 2 т"></label><label>Кол-во<input data-f="qty" type="number" min="1" max="10000" value="1" required></label><label>Цена с НДС, сум<input data-f="price" type="number" min="0.01" step="0.01" required></label><label>ИКПУ<input data-f="ikpu" inputmode="numeric" maxlength="30"></label><label>Код упаковки<input data-f="pack" inputmode="numeric" maxlength="30"></label><button type="button" data-del aria-label="Убрать товар">×</button>';$('#items').append(d);total()}
+const read=()=>[...document.querySelectorAll('.item')].map(d=>Object.fromEntries([...d.querySelectorAll('[data-f]')].map(i=>[i.dataset.f,i.type==='number'?Number(i.value):i.value.trim()])));
+function total(){$('#sum').textContent='Итого: '+money(read().reduce((a,i)=>a+i.qty*Math.round(i.price*100),0))+' сум'}
+function type(){const c=$('#type').value==='company';$('#lBuyer').textContent=c?'Название компании':'Имя покупателя';$('#lInn').hidden=!c;$('#inn').required=c;$('#inn').disabled=!c}
+
+$('#fLogin').addEventListener('submit',async e=>{e.preventDefault();$('#eLogin').textContent='';key=$('#key').value;
+ try{await orders();try{sessionStorage.setItem('adl-key',key)}catch(x){}$('#key').value='';show(true)}catch(x){key='';$('#eLogin').textContent=x.message}});
+$('#fOrder').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('[type=submit]');b.disabled=true;$('#eOrder').textContent='';$('#made').hidden=true;
+ try{const r=await api('/admin/orders',{buyer_type:$('#type').value,buyer:$('#buyer').value,inn:$('#inn').disabled?'':$('#inn').value,phone:$('#phone').value,items:read()});
+  $('#made').innerHTML=`<b>Заказ № ${r.id} создан.</b> Отправьте ссылку покупателю:<br><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a><p><button class="btn small" type="button" data-copy="${esc(r.url)}">Скопировать ссылку</button></p>`;$('#made').hidden=false;
+  e.target.reset();$('#items').innerHTML='';addItem();type();refresh()}
+ catch(x){if(x.status===401)logout();$('#eOrder').textContent=x.message}finally{b.disabled=false}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='add')addItem();
+ else if(b.id==='out')logout();
+ else if(b.id==='refresh')refresh();
+ else if(b.hasAttribute('data-del')){if(document.querySelectorAll('.item').length>1){b.parentElement.remove();total()}}
+ else if(b.dataset.copy){try{await navigator.clipboard.writeText(b.dataset.copy);const t=b.textContent;b.textContent='Скопировано';setTimeout(()=>{b.textContent=t},1500)}catch(x){prompt('Скопируйте ссылку:',b.dataset.copy)}}
+ else if(b.dataset.act){const q={paid:'Деньги по заказу № N пришли на расчётный счёт?',cancel:'Отменить заказ № N?',refund:'Вы уже вернули деньги по заказу № N? Здесь меняется только статус.'}[b.dataset.act].replace('N',b.dataset.id);
+  if(!confirm(q))return;b.disabled=true;let err='';try{await api(`/admin/orders/${b.dataset.id}/${b.dataset.act}`,{})}catch(x){err=x.message}await refresh();if(err)$('#eList').textContent=err}
+});
+$('#items').addEventListener('input',total);$('#type').addEventListener('change',type);
+addItem();type();
+if(key)orders().then(()=>show(true)).catch(e=>{logout();$('#eLogin').textContent=e.message});
+}
+</script>
+</body>
+</html>

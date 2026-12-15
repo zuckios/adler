@@ -1,0 +1,4 @@
+# Не публиковать на сайте: сервер оплаты (Cloudflare Worker) и инструкция для разработчика
+deploy/
+README.md
+.DS_Store

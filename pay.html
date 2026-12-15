@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Оплата заказа — ADLER</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pay.css">
+</head>
+<body>
+<header class="bar"><div><a href="./" aria-label="Adler — на главную"><img src="img/logo/adler.png" alt="Adler Premium Quality"></a><a href="tel:+998977591999">+998 97 759-19-99</a></div></header>
+<main id="app" aria-live="polite"><section class="box"><p>Загружаем заказ…</p></section></main>
+<script src="config.js"></script>
+<script>
+{
+const app=document.querySelector('#app');
+const token=new URLSearchParams(location.search).get('o')||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=t=>(t/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const PHONE='<a href="tel:+998977591999">+998 97 759-19-99</a>';
+const ST={new:'Ожидает оплаты',locked:'Платёж обрабатывается',paid:'Оплачен',cancelled:'Отменён',refunded:'Деньги возвращены'};
+let last='',timer;
+
+function words(n){ /* сумма прописью, целые сумы */
+ if(!n)return 'ноль';
+ const u=['','один','два','три','четыре','пять','шесть','семь','восемь','девять','десять','одиннадцать','двенадцать','тринадцать','четырнадцать','пятнадцать','шестнадцать','семнадцать','восемнадцать','девятнадцать'];
+ const d=['','','двадцать','тридцать','сорок','пятьдесят','шестьдесят','семьдесят','восемьдесят','девяносто'];
+ const h=['','сто','двести','триста','четыреста','пятьсот','шестьсот','семьсот','восемьсот','девятьсот'];
+ const sc=[null,['тысяча','тысячи','тысяч'],['миллион','миллиона','миллионов'],['миллиард','миллиарда','миллиардов'],['триллион','триллиона','триллионов']];
+ const out=[];
+ for(let i=0;n>0;i++,n=Math.floor(n/1000)){
+  const t=n%1000;if(!t)continue;const r=t%100,w=[h[Math.floor(t/100)]];
+  if(r<20)w.push(i===1&&r===1?'одна':i===1&&r===2?'две':u[r]);
+  else{const e=r%10;w.push(d[Math.floor(r/10)],i===1&&e===1?'одна':i===1&&e===2?'две':u[e])}
+  if(i){const e=r%10;w.push(sc[i][r>10&&r<20?2:e===1?0:e>1&&e<5?1:2])}
+  out.unshift(w.filter(Boolean).join(' '));
+ }
+ return out.join(' ');
+}
+const items=o=>`<div class="scroll"><table><thead><tr><th>№</th><th>Наименование</th><th class="r">Кол-во</th><th class="r">Цена с НДС, сум</th><th class="r">Сумма, сум</th></tr></thead><tbody>${o.items.map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.title)}</td><td class="r">${i.qty} шт.</td><td class="r">${money(i.price)}</td><td class="r">${money(i.price*i.qty)}</td></tr>`).join('')}</tbody></table></div>`;
+const message=(t,p)=>{app.innerHTML=`<section class="box"><h1>${t}</h1><p>${p}</p></section>`};
+
+function pay(o){
+ if(o.status==='paid')return '<p><b>Спасибо, оплата получена.</b> Менеджер свяжется с вами, чтобы согласовать поставку.</p>';
+ if(o.status==='cancelled'||o.status==='refunded')return `<p>Оплатить этот заказ нельзя. Вопросы: ${PHONE}.</p>`;
+ if(o.status==='locked')return `<p><b>Платёж обрабатывается.</b> Страница обновится сама. Если вы не завершили оплату и хотите начать заново, подождите или позвоните: ${PHONE}.</p>`;
+ if(!o.payme&&!o.click)return `<p>Онлайн-оплата пока недоступна. Позвоните нам: ${PHONE}.</p>`;
+ return `<h2>Выберите способ оплаты</h2><p class="row">${o.payme?`<a class="btn" href="${esc(o.payme)}">Оплатить через Payme</a>`:''}${o.click?`<a class="btn" href="${esc(o.click)}">Оплатить через Click</a>`:''}</p><p class="note">Данные карты вводятся на стороне Payme или Click. Наш сайт их не видит и не хранит.</p>`;
+}
+function person(o){
+ app.innerHTML=`<section class="box"><div class="row"><h1>Заказ № ${o.id}</h1><span class="tag ${esc(o.status)}">${ST[o.status]}</span></div><p class="note">Покупатель: ${esc(o.buyer)}</p>${items(o)}<p class="total">${money(o.total)} сум</p><p class="note">в том числе НДС 12%: ${money(o.vat)} сум</p></section><section class="box">${pay(o)}</section>`;
+}
+function company(o){
+ const s=o.seller,open=o.status==='new';
+ const req=s?`<table><tbody>
+ <tr><th>Получатель</th><td>ООО «SUPER BRIDGE», ИНН 313108631<br>г. Ташкент, Gulsaroy, 302</td></tr>
+ <tr><th>Банк</th><td>${esc(s.bank)}, МФО ${esc(s.mfo)}</td></tr><tr><th>Расчётный счёт</th><td>${esc(s.account)}</td></tr>
+ <tr><th>Плательщик</th><td>${esc(o.buyer)}, ИНН ${esc(o.inn)}</td></tr>
+ <tr><th>Назначение платежа</th><td>Оплата по счёту № ${o.id} от ${new Date(o.created).toLocaleDateString('ru-RU')} за складскую технику, в т. ч. НДС 12%</td></tr></tbody></table>`:'';
+ app.innerHTML=`<section class="box"><div class="row"><h1>Счёт на оплату № ${o.id} от ${new Date(o.created).toLocaleDateString('ru-RU')}</h1><span class="tag noprint ${esc(o.status)}">${ST[o.status]}</span></div>
+ ${req}<div style="height:16px"></div>${items(o)}<p class="total">Итого: ${money(o.total)} сум</p><p class="note">в том числе НДС 12%: ${money(o.vat)} сум</p>
+ <p>Сумма прописью: ${words(Math.floor(o.total/100))} сум ${String(o.total%100).padStart(2,'0')} тийин.</p>
+ ${s?`<p style="margin-top:32px">Директор ООО «SUPER BRIDGE» ____________________ ${esc(s.director)}</p><p class="note">М. П.</p>`:''}</section>
+ <section class="box noprint">${open?(s?'<p>Оплатите счёт банковским переводом. Когда деньги поступят, менеджер отметит оплату и свяжется с вами.</p><button class="btn" type="button" id="print">Распечатать или сохранить в PDF</button>':`<p>Реквизиты для перевода пришлёт менеджер: ${PHONE}.</p>`):pay(o)}</section>`;
+}
+app.addEventListener('click',e=>{if(e.target.id==='print')window.print()});
+
+async function load(){
+ clearTimeout(timer);
+ if(!window.ADLER_API)return message('Оплата ещё не подключена',`Позвоните нам: ${PHONE}.`);
+ if(!/^[0-9a-f]{32}$/.test(token))return message('Заказ не найден',`Проверьте, что ссылка скопирована целиком, или позвоните: ${PHONE}.`);
+ let o;
+ try{
+  const r=await fetch(`${window.ADLER_API}/order?t=${token}`);
+  if(r.status===404)return message('Заказ не найден',`Проверьте ссылку или позвоните: ${PHONE}.`);
+  if(!r.ok)throw 0;o=await r.json();
+ }catch(e){if(!last)message('Не удалось загрузить заказ',`Проверьте интернет. Мы попробуем ещё раз через несколько секунд. Телефон: ${PHONE}.`)}
+ const key=JSON.stringify(o);
+ if(o&&key!==last){last=key;document.title=`${o.buyer_type==='company'?'Счёт':'Заказ'} № ${o.id} — ADLER`;(o.buyer_type==='company'?company:person)(o)}
+ if(!o||(o.buyer_type==='person'&&(o.status==='new'||o.status==='locked')))timer=setTimeout(load,document.hidden?30000:6000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&timer)load()});
+load();
+}
+</script>
+</body>
+</html>
